@@ -119,15 +119,13 @@ void publish_dongley_sensors(bool time_sync) {
 
   diagnostics->publish_all_mutable(time_sync);
 
-  if (synced_once && dht11_reader.last_error == ESP_OK) {
+  if (synced_once) {
     // DHT11 takes longer to settle. Wait for second sync.
     temp11_entity.publish_if_changed();
     hum11_entity.publish_if_changed();
   }
-  if (dht22_reader.last_error == ESP_OK) {
-    temp22_entity.publish_if_changed();
-    hum22_entity.publish_if_changed();
-  }
+  temp22_entity.publish_if_changed();
+  hum22_entity.publish_if_changed();
 
   if (time_sync || synced_once) {
     char buf[32];
