@@ -2,7 +2,6 @@
 
 #include <lvgl.h>
 
-#include "dongley_device.hpp"
 #include "espbase/boot/ota_rollback_watchdog.hpp"
 #include "espbase/esp_task.hpp"
 #include "halpp/config.hpp"
@@ -28,11 +27,11 @@ void update_motd(void*, const HAPPY::Entities::TextBase& entity) {
   }
 }
 
-HAPPY::Entities::Text motd(dongley_device, "motd", "Message of the Day",
-                           {
-                               .icon = "mdi:message-text",
-                               .on_update = update_motd,
-                           });
+static constexpr HAPPY::Entities::TextBase::Config motd_config = {
+    .icon = "mdi:message-text",
+    .on_update = update_motd,
+};
+HAPPY::Entities::Text motd("motd", "Message of the Day", motd_config);
 
 void show_dongley_test_label() {
   halpp::Display::Guard lock;

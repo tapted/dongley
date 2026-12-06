@@ -4,12 +4,9 @@
 
 #include "halpp/segmented/clock_task.hpp"
 
-namespace HAPPY {
-class Device;
-namespace Entities {
+namespace HAPPY::Entities {
 class AlarmController;
-}  // namespace Entities
-}  // namespace HAPPY
+}  // namespace HAPPY::Entities
 
 class AlarmClockBase {
  public:
@@ -17,7 +14,7 @@ class AlarmClockBase {
   constexpr AlarmClockBase(AlarmController** alarms, size_t max_alarms)
       : alarms_(alarms), max_alarms_(max_alarms), clock_task_(on_alarm) {}
 
-  void init(HAPPY::Device& device);
+  void init();
   std::span<AlarmController*> alarms() { return {alarms_, max_alarms_}; }
 
   static void on_time_synced();

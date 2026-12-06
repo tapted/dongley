@@ -22,23 +22,12 @@ dependencies:
     - esp32s3
     version: 1.2.0
   esp-idf-lib/esp_idf_lib_helpers:
-    component_hash: 689853bb8993434f9556af0f2816e808bf77b5d22100144b21f3519993daf237
+    component_hash: 2b46288d7500846fe9f5ca7bfa2597067de9e38d94fb0d6ff834639ab02734ba
     dependencies: []
     source:
       registry_url: https://components.espressif.com
       type: service
-    targets:
-    - esp32
-    - esp32c2
-    - esp32c3
-    - esp32c5
-    - esp32c6
-    - esp32c61
-    - esp32h2
-    - esp32p4
-    - esp32s2
-    - esp32s3
-    version: 1.4.0
+    version: 1.4.2
   espressif/esp_audio_codec:
     component_hash: 16e2880dbdd5a72264051f750f33a6e5a38fd25621c83e3a32a85a152d2d2643
     dependencies:
@@ -159,6 +148,16 @@ dependencies:
       registry_url: https://components.espressif.com/
       type: service
     version: 9.5.0
+  stack_json:
+    component_hash: dce2c5dae313d87578407df67037cc7c552f774124748571c8d5b0b8844defcb
+    dependencies:
+    - name: idf
+      version: '>=5.0'
+    source:
+      git: https://github.com/tapted/stack_json.git
+      path: .
+      type: git
+    version: a2a769b00b137924e00920d9bf77b671982e7ab7
 direct_dependencies:
 - esp-idf-lib/dht
 - espressif/gmf_audio
@@ -167,6 +166,7 @@ direct_dependencies:
 - espressif/mqtt
 - joltwallet/littlefs
 - lvgl/lvgl
-manifest_hash: 09156d2e24564d9c455e0231ea9b5fca21871f145838be6b3dfcc5ea2a794b3c
+- stack_json
+manifest_hash: 1eac39a92e082fc45cf607ca90ac4e2d3b8a806afe593de51f2bfaf824b82e94
 target: esp32s3
 version: 3.0.0

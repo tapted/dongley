@@ -49,13 +49,13 @@ static void trigger_alarm(const HAPPY::Entities::AlarmController& alarm) {
   }
 }
 
-void AlarmClockBase::init(HAPPY::Device& device) {
+void AlarmClockBase::init() {
   if (instance_) {
     ESP_LOGW("AlarmClock", "AlarmClock::init() called multiple times, ignoring.");
     return;
   }
   for (size_t i = 0; i < max_alarms_; ++i) {
-    alarms_[i] = new AlarmController(device, i + 1, ALARM_TONES, alarm_changed, trigger_alarm);
+    alarms_[i] = new AlarmController(i + 1, ALARM_TONES, alarm_changed, trigger_alarm);
   }
   instance_ = this;
 }

@@ -1,12 +1,11 @@
 #include "dongley_sensors.hpp"
 
-#include "dongley_device.hpp"
 #include "dongley_display.hpp"
 #include "espbase/main_loop_task.hpp"
-#include "espbase/stack_json/buffer.hpp"
+#include "stack_json/buffer.hpp"
 #include "halpp/config.hpp"
 #include "halpp/gpio/debounced_input.hpp"
-#include "happy/entities//lazy_sensor.hpp"
+#include "happy/entities/lazy_sensor.hpp"
 #include "happy/entities/system_diagnostics.hpp"
 #include "happy/sensors/dht_sensor.hpp"
 
@@ -22,14 +21,14 @@ static constinit DhtSensorReader dht11_reader(config::TempDht11::PIN_DATA, DHTTy
 static constinit DhtSensorReader dht22_reader(config::TempDht22::PIN_DATA, DHTType::AM2301);
 
 static void on_temperature_change(Sensor& sensor, std::string_view value) {
-  ESP_LOGD("DHT22", "Temperature changed: %s %.*s", value.size(), value.data(),
+  ESP_LOGD("DHT22", "Temperature changed: %.*s %s", static_cast<int>(value.size()), value.data(),
            sensor.config().unit_of_measurement);
   if (value != "unknown") {
     set_display_temperature(value);
   }
 }
 static void on_humidity_change(Sensor& sensor, std::string_view value) {
-  ESP_LOGD("DHT22", "Humidity changed: %s %.*s", value.size(), value.data(),
+  ESP_LOGD("DHT22", "Humidity changed: %.*s %s", static_cast<int>(value.size()), value.data(),
            sensor.config().unit_of_measurement);
   if (value != "unknown") {
     set_display_humidity(value);
@@ -51,33 +50,39 @@ static std::string_view get_current_date_string(char (&buf)[32]) {
   return buf;
 }
 
+static constexpr Sensor::Config temp11_config = {
+    .device_class = "temperature",
+    .unit_of_measurement = "°C",
+};
 static StatefulSensor<int16_t> temp11_entity(
-    dongley_device, "dht11_temp", "DHT11 Temperature",
-    {.device_class = "temperature", .unit_of_measurement = "°C"}, dht11_reader,
+    "dht11_temp", "DHT11 Temperature", temp11_config, dht11_reader,
     []() -> int16_t { return dht11_reader.get_temp(); }, format_tenths);
 
+static constexpr Sensor::Config hum11_config = {
+    .device_class = "humidity",
+    .unit_of_measurement = "%",
+};
 static StatefulSensor<int16_t> hum11_entity(
-    dongley_device, "dht11_hum", "DHT11 Humidity",
-    {.device_class = "humidity", .unit_of_measurement = "%"}, dht11_reader,
+    "dht11_hum", "DHT11 Humidity", hum11_config, dht11_reader,
     []() -> int16_t { return dht11_reader.get_humidity(); }, format_tenths);
 
+static constexpr Sensor::Config temp22_config = {
+    .device_class = "temperature",
+    .unit_of_measurement = "°C",
+    .on_state_publish = on_temperature_change,
+};
 static StatefulSensor<int16_t> temp22_entity(
-    dongley_device, "dht22_temp", "DHT22 Temperature",
-    {
-        .device_class = "temperature",
-        .unit_of_measurement = "°C",
-        .on_state_publish = on_temperature_change,
-    },
-    dht22_reader, []() -> int16_t { return dht22_reader.get_temp(); }, format_tenths);
+    "dht22_temp", "DHT22 Temperature", temp22_config, dht22_reader,
+    []() -> int16_t { return dht22_reader.get_temp(); }, format_tenths);
 
+static constexpr Sensor::Config hum22_config = {
+    .device_class = "humidity",
+    .unit_of_measurement = "%",
+    .on_state_publish = on_humidity_change,
+};
 static StatefulSensor<int16_t> hum22_entity(
-    dongley_device, "dht22_hum", "DHT22 Humidity",
-    {
-        .device_class = "humidity",
-        .unit_of_measurement = "%",
-        .on_state_publish = on_humidity_change,
-    },
-    dht22_reader, []() -> int16_t { return dht22_reader.get_humidity(); }, format_tenths);
+    "dht22_hum", "DHT22 Humidity", hum22_config, dht22_reader,
+    []() -> int16_t { return dht22_reader.get_humidity(); }, format_tenths);
 
 static constinit DebouncedInput light_hw_input(config::AmbientLightSensor::PIN_DATA);
 static constexpr Sensor::Config ambient_light_sensor_config = {
@@ -86,7 +91,7 @@ static constexpr Sensor::Config ambient_light_sensor_config = {
       return buf.write(light_hw_input.get_level() ? "dark" : "light");
     },
 };
-static Sensor ambient_light_sensor(dongley_device, "ambient_light", "Ambient Light Level",
+static Sensor ambient_light_sensor("ambient_light", "Ambient Light Level",
                                    ambient_light_sensor_config);
 
 static HAPPY::Entities::SystemDiagnostics* diagnostics = nullptr;
@@ -94,7 +99,7 @@ static HAPPY::Entities::SystemDiagnostics* diagnostics = nullptr;
 static constinit MainLoopTask<void> publish_sensors_on_time_interval;
 
 void install_dongley_sensors() {
-  diagnostics = new HAPPY::Entities::SystemDiagnostics(dongley_device);
+  diagnostics = new HAPPY::Entities::SystemDiagnostics();
 
   light_hw_input.begin({
       .debounce_ms = 200,

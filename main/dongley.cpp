@@ -36,16 +36,17 @@ void on_light_update(const HAPPY::Entities::Light& light) {
   strip.refresh();
 }
 
-HAPPY::Entities::Light onboard_led(dongley_device, "status_led", "Onboard LED",
-                                   {
-                                       .supports_rgb = true,
-                                       .on_update = on_light_update,
-                                   });
+static constexpr HAPPY::Entities::Light::Config onboard_led_config = {
+    .on_update = on_light_update,
+    .supports_rgb = true,
+};
+
+HAPPY::Entities::Light onboard_led("status_led", "Onboard LED", onboard_led_config);
 
 }  // namespace
 
 static void on_crash_loop_threshold() {
-  halpp::LedStrip::init_default({.gpio_num = halpp::config::IndicatorLed::PIN_PWM})
+  halpp::LedStrip::init_default({.gpio_num = halpp::config::IndicatorLed::PIN_RGB})
       .log_error(TAG, "Failed to init crash loop LED");
   halpp::LedStrip& led = halpp::LedStrip::default_instance();
 
@@ -66,11 +67,11 @@ extern "C" void app_main(void) {
 
   NvsStore::init_flash().log_error(TAG, "Failed to init NVS flash");
   init_dongley_display();
-  halpp::LedStrip::init_default({.gpio_num = halpp::config::IndicatorLed::PIN_PWM})
+  halpp::LedStrip::init_default({.gpio_num = halpp::config::IndicatorLed::PIN_RGB})
       .log_error(TAG, "Onboard LED init");
 
-  alarms.init(dongley_device);
-  ota_controller = new HAPPY::Entities::OtaController(dongley_device, "1.0.0");
+  alarms.init();
+  ota_controller = new HAPPY::Entities::OtaController("1.0.0");
   install_dongley_sensors();
   dongley_device.load();  // Load all entities from NVS before starting the network
 

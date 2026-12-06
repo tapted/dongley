@@ -1,30 +1,13 @@
 #pragma once
 
 #include "hal/board_display.hpp"
-#include "halpp/config_defaults.hpp"
+#include "halpp/boards/esp32s3_devkitc.hpp"
 #include "halpp/display/ssd1306.hpp"
 
 namespace halpp::board {
 
-struct config : detail::Defaults {
-  struct System : detail::Defaults::System {
-    static constexpr gpio_num_t PIN_VSPI = GPIO_NUM_45;  // VSPI strapping pin
-    static constexpr gpio_num_t PIN_LOG = GPIO_NUM_46;   // Log strapping pin
-  };
-  struct I2CConfig : detail::Defaults::I2CConfig {
-    static constexpr gpio_num_t PIN_SDA = GPIO_NUM_8;  // Left 12 (label 8)
-    static constexpr gpio_num_t PIN_SCL = GPIO_NUM_9;  // Left 15 (label 9)
-  };
-  struct SpiBus : detail::Defaults::SpiBus {
-    static constexpr gpio_num_t PIN_CHIP_SELECT = GPIO_NUM_10;   // FSPICS0
-    static constexpr gpio_num_t PIN_SERIAL_CLOCK = GPIO_NUM_12;  // FSPICLK
-    static constexpr gpio_num_t PIN_QSPI_SDA_0 = GPIO_NUM_11;    // FSPID
-    static constexpr gpio_num_t PIN_QSPI_SDA_1 = GPIO_NUM_13;    // FSPIQ
-    static constexpr gpio_num_t PIN_QSPI_SDA_2 = GPIO_NUM_14;    // FSPIWP
-    static constexpr gpio_num_t PIN_QSPI_SDA_3 = GPIO_NUM_9;     // FSPIHD
-  };
-
-  struct Display : detail::Defaults::Display {
+struct config : boards::Esp32S3DevKitC {
+  struct Display : Esp32S3DevKitC::Display {
     using DisplayType = halpp::Ssd1306;
 
     static constexpr uint8_t I2C_ADDRESS = 0x3C;  // SSD1306 default I2C address
@@ -38,7 +21,7 @@ struct config : detail::Defaults {
     static constexpr bool INVERT_COLORS = true;
   };
 
-  struct Display7Seg : detail::Defaults::Display7Seg {
+  struct Display7Seg : Esp32S3DevKitC::Display7Seg {
     static constexpr uint8_t I2C_ADDRESS = 0x70;
   };
   struct TempDht11 {
@@ -46,9 +29,6 @@ struct config : detail::Defaults {
   };
   struct TempDht22 {
     static constexpr gpio_num_t PIN_DATA = GPIO_NUM_4;
-  };
-  struct IndicatorLed {
-    static constexpr gpio_num_t PIN_PWM = GPIO_NUM_48;
   };
   struct AmbientLightSensor {
     static constexpr gpio_num_t PIN_DATA = GPIO_NUM_5;
@@ -92,6 +72,6 @@ static_assert(GPIO_NUM_44 == config::Usb::PIN_UART_RX);
 static_assert(GPIO_NUM_45 == config::System::PIN_VSPI);  // VSPI
 // static_assert(GPIO_NUM_46 == halpp::LCDConfig::PIN_SDA3);
 // static_assert(GPIO_NUM_47 == config::Audio::PIN_DATA_OUT);  // Data to Speaker (ES8311)
-static_assert(GPIO_NUM_48 == config::IndicatorLed::PIN_PWM);  // Onboard Indicator LED
+static_assert(GPIO_NUM_48 == config::IndicatorLed::PIN_RGB);  // Onboard Indicator LED
 
 }  // namespace halpp::board
