@@ -968,6 +968,15 @@ CONFIG_PARTITION_TABLE_MD5=y
 # end of Partition Table
 
 #
+# Dongley Hardware
+#
+# default:
+CONFIG_DONGLEY_BOARD_ESP32S3_DEVKITC=y
+# default:
+CONFIG_DONGLEY_LED_STRIP_COUNT=1
+# end of Dongley Hardware
+
+#
 # Compiler options
 #
 # CONFIG_COMPILER_OPTIMIZATION_DEBUG is not set

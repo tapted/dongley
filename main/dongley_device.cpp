@@ -2,6 +2,7 @@
 
 #include <mqtt_client.h>
 
+#include "halpp/config.hpp"
 #include "halpp/display/default_display.hpp"
 #include "happy/entities/button.hpp"
 #include "happy/entities/light.hpp"
@@ -13,7 +14,7 @@ HAPPY_DEFINE_DEVICE(dongley_device, HAPPY::Transports::MqttDevice,
                         .identifiers = "dongley",
                         .name = "Dongley",
                         .manufacturer = "Custom",
-                        .model = "ESP32-S3 WROOM-1 DevKit",
+                        .model = halpp::config::MODEL_NAME,
                         .append_mac_chars = 4,  // Append last 4 chars of MAC to identifiers and name
                     });
 

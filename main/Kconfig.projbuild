@@ -1,0 +1,26 @@
+menu "Dongley Hardware"
+    choice DONGLEY_BOARD
+        prompt "Target Board"
+        default DONGLEY_BOARD_XIAO_ESP32C3 if IDF_TARGET_ESP32C3
+        default DONGLEY_BOARD_ESP32S3_DEVKITC
+        help
+            Select the hardware board variant for the Dongley alarm clock.
+
+        config DONGLEY_BOARD_ESP32S3_DEVKITC
+            bool "ESP32-S3 DevKitC Prototype (breadboard)"
+            depends on IDF_TARGET_ESP32S3
+
+        config DONGLEY_BOARD_XIAO_ESP32C3
+            bool "Seeed Studio XIAO ESP32-C3 (Alarm Clock v2)"
+            depends on IDF_TARGET_ESP32C3
+    endchoice
+
+    config DONGLEY_LED_STRIP_COUNT
+        int "Addressable LED count"
+        default 8 if DONGLEY_BOARD_XIAO_ESP32C3
+        default 1
+        range 1 60
+        help
+            Number of LEDs on the indicator/nightlight strip (1 onboard WS2812 on S3 DevKitC,
+            or SK6812 RGBW strip length on XIAO ESP32-C3).
+endmenu

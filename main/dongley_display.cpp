@@ -96,7 +96,7 @@ void show_dongley_test_label() {
 
 void init_dongley_display() {
   EspTask<int> display_init_task;
-  display_init_task.start({.core_id = 1}, 0, [](auto&) {
+  display_init_task.start({.core_id = halpp::config::lvgl::TASK_CORE_ID}, 0, [](auto&) {
     // Initialize the display in parallel.
     if (EspError err = halpp::Display::init_default()) {
       err.log(TAG, "Failed to init SSD1306 display; won't start lvgl task");
