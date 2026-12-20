@@ -46,7 +46,7 @@ void show_dongley_test_label() {
   lv_obj_set_style_bg_opa(main_cont, LV_OPA_TRANSP, 0);
 
   // Disable the scrollbar explicitly
-  lv_obj_remove_flag(main_cont, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_scrollable(main_cont, false);
 
   // Configure vertical flow and center everything
   lv_obj_set_layout(main_cont, LV_LAYOUT_FLEX);
@@ -72,7 +72,7 @@ void show_dongley_test_label() {
   lv_obj_set_style_border_width(row_cont, 0, 0);
   lv_obj_set_style_pad_all(row_cont, 0, 0);
   lv_obj_set_style_pad_column(row_cont, 15, 0);  // Gap between temp and humidity
-  lv_obj_remove_flag(row_cont, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_scrollable(row_cont, false);
 
   // Configure horizontal flow
   lv_obj_set_layout(row_cont, LV_LAYOUT_FLEX);
