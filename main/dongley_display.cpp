@@ -7,7 +7,6 @@
 #include "halpp/config.hpp"
 #include "halpp/display/display.hpp"
 #include "happy/entities/text.hpp"
-#include "widgets/label/lv_label.h"
 
 static constexpr char TAG[] = "DongleyDisplay";
 static constexpr int DISPLAY_WIDTH = halpp::config::Display::WIDTH;

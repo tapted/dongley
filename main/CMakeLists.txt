@@ -22,7 +22,7 @@ set(PROJECT_SOURCES ${MAIN_SRCS} ${DEPS_SRCS})
 idf_component_register(
     SRCS ${PROJECT_SOURCES}
     INCLUDE_DIRS "."
-    REQUIRES espbase led_strip esp_hw_support esp_driver_ledc esp_netif esp_wifi esp_lcd esp_https_ota esp_driver_tsens wpa_supplicant)
+    REQUIRES espbase led_strip esp_hw_support esp_driver_i2s esp_driver_ledc esp_netif esp_wifi esp_lcd esp_https_ota esp_driver_tsens wpa_supplicant)
 
 target_include_directories(${COMPONENT_LIB} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/../src

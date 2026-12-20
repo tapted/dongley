@@ -1,17 +1,10 @@
 dependencies:
-  espressif/gmf_audio:
-    require: public
-    version: ^0.8
-  espressif/gmf_io:
-    require: public
-    version: ^0.8
-
   espressif/mqtt: '^1.0.*'
   espressif/led_strip: '^3.0.*'
   
   esp-idf-lib/dht: '^1.2.*'
 
   joltwallet/littlefs: ^1.21.*  
-  lvgl/lvgl: ^9.5.*
+  lvgl/lvgl: ^9.6.*
   stack_json:
     git: https://github.com/tapted/stack_json.git
