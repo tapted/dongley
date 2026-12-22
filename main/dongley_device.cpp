@@ -9,18 +9,21 @@
 #include "happy/entities/select.hpp"
 #include "happy/entities/status.hpp"
 
-HAPPY_DEFINE_DEVICE(dongley_device, HAPPY::Transports::MqttDevice,
-                    {
-                        .identifiers = "dongley",
-                        .name = "Dongley",
-                        .manufacturer = "Custom",
-                        .model = halpp::config::MODEL_NAME,
-                        .append_mac_chars = 4,  // Append last 4 chars of MAC to identifiers and name
-                    });
+HAPPY_DEFINE_DEVICE(
+    dongley_device, HAPPY::Transports::MqttDevice,
+    {
+        .identifiers = "dongley",
+        .name = "Dongley",
+        .manufacturer = "Custom",
+        .model = halpp::config::MODEL_NAME,
+        .append_mac_chars = 4,  // Append last 4 chars of MAC to identifiers and name
+    });
 
 static HAPPY::Entities::LastWillStatus last_will_status;
 
-static const char* SCROLL_SPEED_OPTIONS[] = {"Off", "1", "2", "3", "4", "5", "6", "7", "8"};
+static constexpr const char* SCROLL_SPEED_OPTIONS[] = {
+    "Off", "1", "2", "3", "4", "5", "6", "7", "8",
+};
 
 static void on_backlight_update(const HAPPY::Entities::Light& light) {
   uint8_t brightness = static_cast<uint32_t>(light.brightness()) * 100 / 255;
