@@ -52,8 +52,8 @@ void show_dongley_test_label() {
   lv_obj_set_layout(main_cont, LV_LAYOUT_FLEX);
   lv_obj_set_flex_flow(main_cont, LV_FLEX_FLOW_COLUMN);
 
-  // Use SPACE_AROUND or SPACE_EVENLY to distribute 3 rows symmetrically
-  lv_obj_set_flex_align(main_cont, LV_FLEX_ALIGN_SPACE_AROUND, LV_FLEX_ALIGN_CENTER,
+  // Use SPACE_BETWEEN so the 16px footer sits flush in the bottom 16px yellow strip (y=48..63)
+  lv_obj_set_flex_align(main_cont, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_FLEX_ALIGN_CENTER,
                         LV_FLEX_ALIGN_CENTER);
 
   // 2. MOTD label (Line 1)
