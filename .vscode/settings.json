@@ -1,18 +1,15 @@
 {
   "idf.customTask": "idf.py ota",
-  "idf.customExtraVars": {
-    "IDF_TARGET": "esp32s3"
-  },
   "cmake.sourceDirectory": [
     "${workspaceFolder}/sdlmain",
     "${workspaceFolder}/deps/espbase/tests",
     "${workspaceFolder}/deps/happy/tests"
   ],
-  "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-20.1.1_20250829\\esp-clang\\bin\\clangd.exe",
+  "clangd.path": "C:\\Espressif\\tools\\esp-clangd\\esp-21.1.3_20260408\\esp-clangd\\bin\\clangd.exe",
   "clangd.arguments": [
     "--background-index",
     "--query-driver=**",
-    "--compile-commands-dir=c:\\Users\\tapte\\dev\\dongley\\build"
+    "--compile-commands-dir=c:\\Users\\tapte\\dev\\dongley\\build\\default"
   ],
   "idf.flashType": "UART",
   "idf.currentSetup": "C:\\esp\\v6.1.1\\esp-idf",

@@ -28,6 +28,28 @@
       "problemMatcher": [
         "$gcc"
       ]
+    },
+    {
+      "label": "OTA Manager",
+      "type": "shell",
+      "command": "python",
+      "args": [
+        "-u",
+        "${workspaceFolder}/deps/happy/scripts/ota_manager/cli.py",
+        "--project-name",
+        "dongley"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      }
     }
   ]
 }

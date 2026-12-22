@@ -1,0 +1,27 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "binaryDir": "build/default",
+            "displayName": "Default (ESP32-S3 DevKitC)",
+            "description": "ESP32-S3 DevKitC prototype (16 MB flash, 8 MB Octal PSRAM)",
+            "cacheVariables": {
+                "IDF_TARGET": "esp32s3",
+                "SDKCONFIG": "./build/default/sdkconfig",
+                "SDKCONFIG_DEFAULTS": "sdkconfig.defaults;sdkconfig.defaults.esp32s3"
+            }
+        },
+        {
+            "name": "xiao_c3",
+            "binaryDir": "build/xiao_c3",
+            "displayName": "XIAO ESP32-C3 (Alarm Clock v2)",
+            "description": "Seeed Studio XIAO ESP32-C3 (4 MB flash, SK6812 strip)",
+            "cacheVariables": {
+                "IDF_TARGET": "esp32c3",
+                "SDKCONFIG": "./build/xiao_c3/sdkconfig",
+                "SDKCONFIG_DEFAULTS": "sdkconfig.defaults;sdkconfig.defaults.xiao_c3"
+            }
+        }
+    ]
+}

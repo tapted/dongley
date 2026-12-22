@@ -6,4 +6,6 @@ src/network/ssid.h
 size_report.txt
 .ota_revision.json
 .ota_config.json
+sdkconfig
+sdkconfig.old
 sizes.tree.txt
